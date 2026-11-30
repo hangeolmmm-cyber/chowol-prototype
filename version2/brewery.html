@@ -421,6 +421,9 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
 <!--R71HEADEXT--><style>@media (max-width:900px){.head.solid::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:#FFFFFF;pointer-events:none}}</style>
 <!--R72RVLINE--><style>@media (min-width:901px){.rv-track{padding:1px 2px;scroll-padding-inline:2px}}</style>
 <!--R76RV--><style>.rv-card blockquote{text-wrap:pretty}</style>
+<!--R91FX--><style>.fx-m{display:none}
+@media (max-width:900px){.fx-d{display:none!important}.fx-m{display:block;contain:inline-size;width:100%}.fx-m .ln{display:block;white-space:nowrap}}</style>
+<!--R91FX2--><style>@media (max-width:900px){:has(> .fx-m){align-self:stretch;width:100%;max-width:100%!important;box-sizing:border-box}}</style>
 </head>
 <body>
 
@@ -475,7 +478,7 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
       <div style="display:flex;flex-direction:column;gap:24px">
         <span class="eyebrow in"><b>01</b> — INFO</span>
         <h2 class="h2 in d1">테이스팅 세션</h2>
-        <p class="body in d2">테이스팅 세션에서는 한국의 전통 발효 문화와 막걸리 제조 과정을 소개하고,<br>서로 다른 풍미를 지닌 막걸리 4종을 직접 비교하며 시음합니다.<br>간단한 페어링 스낵과 함께 막걸리의 다양한 맛과 매력을<br>발견하는 시간입니다.</p>
+        <p class="body in d2"><span class="fx-d">테이스팅 세션에서는 한국의 전통 발효 문화와 막걸리 제조 과정을 소개하고,<br>서로 다른 풍미를 지닌 막걸리 4종을 직접 비교하며 시음합니다.<br>간단한 페어링 스낵과 함께 막걸리의 다양한 맛과 매력을<br>발견하는 시간입니다.</span><span class="fx-m"><span class="ln">테이스팅 세션에서는 한국의 전통 발효 문화와</span><span class="ln">막걸리 제조 과정을 소개하고, 서로 다른 풍미를 지닌</span><span class="ln">막걸리 4종을 직접 비교하며 시음합니다.</span><span class="ln">간단한 페어링 스낵과 함께 막걸리의 다양한 맛과</span><span class="ln">매력을 발견하는 시간입니다.</span></span></p>
         <ul class="offer in d3">
           <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5h12l-1.5 20h-9z"/><path d="M10 12h10"/></svg><b>막걸리 4종 시음</b></li>
           <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M24.4 11.6A10 10 0 1 1 20 6.3A3.6 3.6 0 0 0 24.4 11.6Z"/><circle cx="11" cy="12" r="1"/><circle cx="17" cy="17" r="1"/><circle cx="11" cy="19" r="1"/><circle cx="16" cy="10.5" r="1"/></svg><b>페어링 스낵</b></li>
@@ -494,7 +497,7 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
           <div class="img"><img src="img/a_tasting.jpg" alt="나무 트레이 위 전용잔 세 개" loading="lazy"></div>
           <div class="txt">
             <div class="rv-head"><span class="eyebrow"><b>02</b> — Booking</span><h2 class="h2">예약하기</h2></div>
-            <p class="body">한국의 전통 발효 문화와 막걸리 제조 과정을 소개하고, <br class="dk">막걸리 4종을 직접 비교하며 시음합니다.</p>
+            <p class="body"><span class="fx-d">한국의 전통 발효 문화와 막걸리 제조 과정을 소개하고, <br class="dk">막걸리 4종을 직접 비교하며 시음합니다.</span><span class="fx-m"><span class="ln">한국의 전통 발효 문화와 막걸리 제조 과정을 소개하고,</span><span class="ln">막걸리 4종을 직접 비교하며 시음합니다.</span></span></p>
             <dl>
               <dt>진행 요일</dt><dd>매일 (예약 가능 일정에 따라 변동)</dd><dt>진행 시간</dt><dd>12:30 / 13:30 / 14:30 / 15:30 / 16:30 / 17:30</dd><dt>소요 시간</dt><dd>약 45~60분</dd><dt>참여 인원</dt><dd>회당 최대 7명</dd><dt>참가 비용</dt><dd class="price-dd"><span class="p-list"><s>정가 18,000원</s></span><span class="p-arrow" aria-hidden="true">→</span><span class="p-sale">예약가 <b>16,000원</b></span></dd><dt>진행 언어</dt><dd>한국어 / 영어</dd><dt>제공 사항</dt><dd>막걸리 4종 시음, 페어링 스낵, 전통 발효 및 양조 과정 소개</dd>
             </dl>
@@ -860,5 +863,7 @@ function upd(){var i=Math.round(t.scrollLeft/step());if(t.scrollLeft+t.clientWid
 t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
 w.querySelector('.rv-prev').onclick=function(){t.scrollBy({left:-step(),behavior:'smooth'})};
 w.querySelector('.rv-next').onclick=function(){t.scrollBy({left:step(),behavior:'smooth'})};})();</script>
+<script>/*R91FIT*/(function(){function fit(){var mob=matchMedia('(max-width:900px)').matches;document.querySelectorAll('.fx-m').forEach(function(m){m.style.fontSize='';if(!mob)return;var base=parseFloat(getComputedStyle(m).fontSize),w=m.clientWidth;if(!w)return;var mx=0;m.querySelectorAll('.ln').forEach(function(l){var r=document.createRange();r.selectNodeContents(l);mx=Math.max(mx,r.getBoundingClientRect().width)});if(mx>w){m.style.fontSize=Math.max(10,Math.floor(base*w/mx*100)/100-0.05)+'px'}})}
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);fit()})();</script>
 </body>
 </html>

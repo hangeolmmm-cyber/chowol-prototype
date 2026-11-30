@@ -625,6 +625,9 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
 @media (max-width:900px){.intro .q .mo{display:inline}.intro .q .dt{display:none}.intro .q{font-size:clamp(17px,5.1vw,22px)!important;white-space:nowrap}.notes-grid{margin-top:36px!important}}</style>
 <!--R87NOTES--><style>@media (min-width:901px){.notes-grid{grid-template-columns:1.12fr 1.18fr .95fr!important}}</style>
 <!--R89DASH--><style>.note-card li::before{height:0!important;background:none!important;border-top:1px solid var(--accent);top:14px!important}.notes-grid .note-card li{line-height:29px!important}</style>
+<!--R91FX--><style>.fx-m{display:none}
+@media (max-width:900px){.fx-d{display:none!important}.fx-m{display:block;contain:inline-size;width:100%}.fx-m .ln{display:block;white-space:nowrap}}</style>
+<!--R91FX2--><style>@media (max-width:900px){:has(> .fx-m){align-self:stretch;width:100%;max-width:100%!important;box-sizing:border-box}}</style>
 </head>
 <body>
 
@@ -725,7 +728,7 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
           <div class="note-card in d1">
             <span class="k">BODY — 바디감</span>
             <h3>가볍지 않은 가벼움</h3>
-            <p class="body">바디감이 있는 막걸리는 대개 도수가 높거나 단맛이 강합니다.<br>하지만 초월 6.9는 다릅니다.</p>
+            <p class="body"><span class="fx-d">바디감이 있는 막걸리는 대개 도수가 높거나 단맛이 강합니다.<br>하지만 초월 6.9는 다릅니다.</span><span class="fx-m"><span class="ln">바디감이 있는 막걸리는 대개 도수가 높거나 단맛이 강합니다.</span><span class="ln">하지만 초월 6.9는 다릅니다.</span></span></p>
             <ul><li>바디감을 지닌 채로 담백한</li><li>과하지 않은 밀도</li><li>부드러운 음용성</li></ul>
           </div>
           <div class="note-card in d2">
@@ -989,5 +992,7 @@ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',sch
 new MutationObserver(schedule).observe(hd,{attributes:true,attributeFilter:['class']});
 setInterval(schedule,500);schedule()})();</script>
 
+<script>/*R91FIT*/(function(){function fit(){var mob=matchMedia('(max-width:900px)').matches;document.querySelectorAll('.fx-m').forEach(function(m){m.style.fontSize='';if(!mob)return;var base=parseFloat(getComputedStyle(m).fontSize),w=m.clientWidth;if(!w)return;var mx=0;m.querySelectorAll('.ln').forEach(function(l){var r=document.createRange();r.selectNodeContents(l);mx=Math.max(mx,r.getBoundingClientRect().width)});if(mx>w){m.style.fontSize=Math.max(10,Math.floor(base*w/mx*100)/100-0.05)+'px'}})}
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);fit()})();</script>
 </body>
 </html>

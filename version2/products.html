@@ -595,6 +595,10 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
 <!--R82FIT--><style>@media (min-width:901px){.ts{max-width:min(900px,calc(100vh - 110px))!important}}</style>
 <!--R87FIT--><style>@media (min-width:901px){.ts{max-width:min(900px,calc(100vh - 300px))!important}.ts-sub{margin-bottom:0!important}.ts-stage{margin-top:-8px}}</style>
 <!--R87FIT2--><style>@container (max-width:560px){.ts-when{display:none}.t-isp{top:62%!important}}</style>
+<!--R91FX--><style>.fx-m{display:none}
+@media (max-width:900px){.fx-d{display:none!important}.fx-m{display:block;contain:inline-size;width:100%}.fx-m .ln{display:block;white-space:nowrap}}</style>
+<!--R91TS--><style>@media (min-width:901px){.ts{max-width:min(980px,calc(100vh - 230px))!important}}</style>
+<!--R91FX2--><style>@media (max-width:900px){:has(> .fx-m){align-self:stretch;width:100%;max-width:100%!important;box-sizing:border-box}}</style>
 </head>
 <body>
 
@@ -630,7 +634,7 @@ p,li,dd,figcaption,.body,small{text-wrap:pretty}
       <span class="crumb">PRODUCTS — 제품</span>
       <h1 class="in">쌀과 누룩, 물</h1>
     </div>
-    <p class="body in d1" style="max-width:none">하나의 출발점에서 서로 다른 방향으로 막걸리를 초월하다.</p>
+    <p class="body in d1" style="max-width:none"><span class="fx-d">하나의 출발점에서 서로 다른 방향으로 막걸리를 초월하다.</span><span class="fx-m"><span class="ln">하나의 출발점에서 서로 다른 방향으로</span><span class="ln">막걸리를 초월하다.</span></span></p>
   </div>
   <div class="cards">
     <a class="card in" href="product-69.html">
@@ -804,5 +808,7 @@ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',sch
 new MutationObserver(schedule).observe(hd,{attributes:true,attributeFilter:['class']});
 setInterval(schedule,500);schedule()})();</script>
 
+<script>/*R91FIT*/(function(){function fit(){var mob=matchMedia('(max-width:900px)').matches;document.querySelectorAll('.fx-m').forEach(function(m){m.style.fontSize='';if(!mob)return;var base=parseFloat(getComputedStyle(m).fontSize),w=m.clientWidth;if(!w)return;var mx=0;m.querySelectorAll('.ln').forEach(function(l){var r=document.createRange();r.selectNodeContents(l);mx=Math.max(mx,r.getBoundingClientRect().width)});if(mx>w){m.style.fontSize=Math.max(10,Math.floor(base*w/mx*100)/100-0.05)+'px'}})}
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);fit()})();</script>
 </body>
 </html>
